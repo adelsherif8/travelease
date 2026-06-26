@@ -1,0 +1,28 @@
+const service = require('./destination.service');
+
+async function getAll(req, res) {
+  try { res.json(await service.getAll()); }
+  catch (err) { res.status(err.status || 500).json({ message: err.message }); }
+}
+
+async function getById(req, res) {
+  try { res.json(await service.getById(req.params.id)); }
+  catch (err) { res.status(err.status || 500).json({ message: err.message }); }
+}
+
+async function create(req, res) {
+  try { res.status(201).json(await service.create(req.body)); }
+  catch (err) { res.status(err.status || 500).json({ message: err.message }); }
+}
+
+async function update(req, res) {
+  try { res.json(await service.update(req.params.id, req.body)); }
+  catch (err) { res.status(err.status || 500).json({ message: err.message }); }
+}
+
+async function remove(req, res) {
+  try { res.json(await service.remove(req.params.id)); }
+  catch (err) { res.status(err.status || 500).json({ message: err.message }); }
+}
+
+module.exports = { getAll, getById, create, update, remove };
